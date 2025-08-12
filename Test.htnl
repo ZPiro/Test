@@ -1,0 +1,29 @@
+<svg viewBox="0 0 200 200" width="200">
+  <!-- Cabeza del pingüino -->
+  <circle cx="100" cy="100" r="80" fill="black" />
+
+  <!-- Ojo izquierdo -->
+  <circle cx="70" cy="80" r="20" fill="white" />
+  <circle id="pupil-left" cx="70" cy="80" r="8" fill="black" />
+
+  <!-- Ojo derecho -->
+  <circle cx="130" cy="80" r="20" fill="white" />
+  <circle id="pupil-right" cx="130" cy="80" r="8" fill="black" />
+</svg>
+
+<script>
+function moveEyes() {
+  // Movimiento aleatorio entre -8 y 8 px
+  let offsetX = Math.random() * 16 - 8;
+  let offsetY = Math.random() * 16 - 8;
+
+  document.getElementById("pupil-left").setAttribute("cx", 70 + offsetX);
+  document.getElementById("pupil-left").setAttribute("cy", 80 + offsetY);
+
+  document.getElementById("pupil-right").setAttribute("cx", 130 + offsetX);
+  document.getElementById("pupil-right").setAttribute("cy", 80 + offsetY);
+}
+
+// Cada 1-3 segundos mueve los ojos
+setInterval(moveEyes, Math.random() * 2000 + 1000);
+</script>
